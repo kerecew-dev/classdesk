@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="ClassDesk — classroom records, grading, reporting and school administration." />
+  <title>ClassDesk</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<header class="site-header public-only">
+  <a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>ClassDesk</span></a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <button class="link-btn" data-open="help">Help</button>
+    <button class="btn ghost" data-open="signin">Sign in</button>
+  </nav>
+</header>
+
+<main id="publicSite" class="public-only">
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <span class="eyebrow">Built for real classrooms</span>
+      <h1>The school day, finally organised.</h1>
+      <p>ClassDesk connects grading, attendance, student records, staff records, lessons, reports and school oversight without turning teaching into more paperwork.</p>
+      <div class="hero-actions">
+        <button class="btn primary" data-open="teacher-signup">Teacher Only</button>
+        <button class="btn secondary" data-open="institution-request">Institution</button>
+      </div>
+      <p class="micro">Teachers can self-serve. Institution workspaces are provisioned by ClassDesk.</p>
+    </div>
+    <div class="choice-panel">
+      <div class="choice-kicker">Choose your workspace</div>
+      <button class="account-choice" data-open="teacher-signup">
+        <span class="choice-icon">T</span><span><strong>Teacher Only</strong><small>Your classes, students, grades, attendance, resources and reports.</small></span><span class="arrow">→</span>
+      </button>
+      <button class="account-choice institution" data-open="institution-request">
+        <span class="choice-icon">I</span><span><strong>Institution</strong><small>Principals, admins, teachers and staff in one shared school workspace.</small></span><span class="arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="features" class="feature-section">
+    <div class="section-head"><span class="eyebrow">One system</span><h2>Record once. Use it everywhere.</h2></div>
+    <div class="feature-grid">
+      <article><b>Flexible gradebook</b><span>Any mark value, activity averages, unit finals, term finals and year finals.</span></article>
+      <article><b>Attendance & daily records</b><span>Students, staff, exceptions, notes, closeouts and daily reports.</span></article>
+      <article><b>Student & staff profiles</b><span>Birthdays, contacts, guardians, notes, history, roles and communications.</span></article>
+      <article><b>Teaching records</b><span>Lesson plans, presentations, tests, worksheets, assignments and other resources.</span></article>
+      <article><b>Reports & analytics</b><span>Timelines, school/class/teacher/student reports and configurable charts.</span></article>
+      <article><b>Records Vault</b><span>Archive and restore records without destroying history.</span></article>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing-section">
+    <div class="section-head"><span class="eyebrow">Teacher Only</span><h2>Choose your access.</h2></div>
+    <div class="pricing-grid">
+      <article class="price-card"><span>Monthly</span><strong>US$2.99</strong><small>per month</small><button class="btn secondary choose-plan" data-plan="monthly">Choose monthly</button></article>
+      <article class="price-card featured"><span>Annual</span><strong>US$24.99</strong><small>per year</small><button class="btn primary choose-plan" data-plan="annual">Choose annual</button></article>
+      <article class="price-card"><span>Founding lifetime</span><strong>US$49.99</strong><small>one-time payment</small><button class="btn secondary choose-plan" data-plan="lifetime">Choose lifetime</button></article>
+    </div>
+    <div class="institution-price"><div><b>Institution plans</b><span>Provisioned with school setup, roles, shared records and institution reporting.</span></div><button class="btn secondary" data-open="institution-request">Request setup</button></div>
+  </section>
+</main>
+
+<footer class="public-only">
+  <div>© <span id="year"></span> ClassDesk</div>
+  <div><button class="link-btn" data-open="help">FAQ & Support</button><button class="link-btn" data-open="privacy">Privacy</button><button class="link-btn" data-open="terms">Terms</button></div>
+</footer>
+
+<!-- Public dialogs -->
+<dialog id="teacher-signup"><form class="modal-card" id="teacherSignupForm">
+  <button type="button" class="close" data-close>×</button><span class="eyebrow">Teacher Only</span><h2>Create your account</h2>
+  <label>Full name<input name="name" required autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+  <label>Plan<select name="plan" id="signupPlan"><option value="monthly">Monthly — US$2.99</option><option value="annual">Annual — US$24.99</option><option value="lifetime">Founding lifetime — US$49.99</option></select></label>
+  <label class="check"><input type="checkbox" required><span>I agree to the Terms & Conditions and Privacy Policy.</span></label>
+  <button class="btn primary full" type="submit">Create account</button>
+</form></dialog>
+
+<dialog id="signin"><form class="modal-card" id="signinForm">
+  <button type="button" class="close" data-close>×</button><span class="eyebrow">Welcome back</span><h2>Sign in</h2>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+  <button class="btn primary full" type="submit">Sign in</button>
+  <button type="button" class="btn ghost full" id="forgotPassword">Forgot password?</button>
+</form></dialog>
+
+<dialog id="institution-request"><form class="modal-card" id="institutionForm">
+  <button type="button" class="close" data-close>×</button><span class="eyebrow">Institution</span><h2>Request setup</h2>
+  <p>Institution workspaces are created by ClassDesk.</p>
+  <label>Institution name<input name="institution_name" required></label>
+  <label>Your name<input name="contact_name" required></label>
+  <label>Email<input name="email" type="email" required></label>
+  <label>Phone<input name="phone"></label>
+  <label>Approximate student population<input name="student_count" type="number" min="1"></label>
+  <label>What do you need?<textarea name="message" rows="4"></textarea></label>
+  <button class="btn primary full" type="submit">Send setup request</button>
+</form></dialog>
+
+<dialog id="help"><section class="modal-card">
+  <button type="button" class="close" data-close>×</button><span class="eyebrow">Help Centre</span><h2>FAQ & Support</h2>
+  <input id="faqSearch" class="search" placeholder="Search help…">
+  <div id="faqList">
+    <details><summary>Can a teacher use ClassDesk without a school?</summary><p>Yes. Teacher Only is a personal workspace.</p></details>
+    <details><summary>Can one staff member have more than one role?</summary><p>Yes. Institution users can be Principal, Admin, Teacher and/or Staff at the same time.</p></details>
+    <details><summary>Can archived records be restored?</summary><p>Yes. Archive is not permanent deletion. Authorised users can restore archived records.</p></details>
+    <details><summary>Can more than one teacher teach a class?</summary><p>Yes. Teachers are assigned specific subjects and form-teacher responsibility is separate.</p></details>
+  </div>
+  <hr><h3>Contact support</h3>
+  <form id="supportForm">
+    <label>Your email<input name="sender_email" type="email" required></label>
+    <label>Category<select name="category"><option>Account</option><option>Billing</option><option>Gradebook</option><option>Reports</option><option>Institution setup</option><option>Bug</option><option>Other</option></select></label>
+    <label>Subject<input name="subject"></label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn primary full" type="submit">Send to ClassDesk Support</button>
+  </form>
+</section></dialog>
+
+<dialog id="privacy"><section class="modal-card legal"><button type="button" class="close" data-close>×</button><h2>Privacy Policy — draft</h2><p>ClassDesk uses role-based access controls, institution-separated records, audit logs and protected file storage. The final public policy must be legally reviewed before launch.</p></section></dialog>
+<dialog id="terms"><section class="modal-card legal"><button type="button" class="close" data-close>×</button><h2>Terms & Conditions — draft</h2><p>These are production placeholders covering authorised access, payments, records, uploads, suspension and service use. Final terms must be legally reviewed before launch.</p></section></dialog>
+
+<!-- Application -->
+<section id="appShell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand inverse"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>ClassDesk</span></div>
+    <div class="workspace-switcher">
+      <label>Workspace<select id="workspaceSelect"></select></label>
+    </div>
+    <nav id="appNav">
+      <button data-page="overview" class="nav-item active">Overview</button>
+      <button data-page="owner" class="nav-item owner-only hidden">ClassDesk Owner</button>
+      <button data-page="academic" class="nav-item">Academic Setup</button>
+      <button data-page="people" class="nav-item institution-only hidden">People & Access</button>
+      <button data-page="students" class="nav-item">Students</button>
+      <button data-page="gradebook" class="nav-item">Gradebook</button>
+      <button data-page="attendance" class="nav-item">Attendance</button>
+      <button data-page="resources" class="nav-item">Teaching Records</button>
+      <button data-page="reports" class="nav-item">Reports & Analytics</button>
+      <button data-page="vault" class="nav-item">Records Vault</button>
+      <button data-page="helpapp" class="nav-item">Help & Support</button>
+    </nav>
+    <div class="aside-spacer"></div>
+    <button class="nav-item" id="manageBilling">Manage billing</button>
+    <button class="nav-item" id="signout">Sign out</button>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-top">
+      <div><small id="workspaceType">Workspace</small><strong id="workspaceName">ClassDesk</strong></div>
+      <div class="top-actions"><span id="roleBadges"></span><button class="avatar" id="profileButton">CD</button></div>
+    </header>
+
+    <main class="dashboard">
+      <section class="page active" data-page-panel="overview">
+        <div class="dash-head"><div><span class="eyebrow">Live workspace</span><h1 id="welcome">Welcome to ClassDesk</h1></div><span class="status" id="planStatus">Checking access…</span></div>
+        <div id="accessGate" class="access-gate">
+          <h2>Your account is connected.</h2><p id="accessMessage">Checking access…</p>
+          <button class="btn primary" id="continueCheckout">Complete Teacher payment</button>
+        </div>
+        <div id="realDashboard" class="hidden">
+          <div class="stats">
+            <button class="metric" data-jump="academic"><span>Classes</span><strong id="metricClasses">0</strong><small>Open academic setup</small></button>
+            <button class="metric" data-jump="students"><span>Students</span><strong id="metricStudents">0</strong><small>View student profiles</small></button>
+            <button class="metric institution-only hidden" data-jump="people"><span>Staff</span><strong id="metricStaff">0</strong><small>People & access</small></button>
+            <button class="metric" data-jump="reports"><span>Reports</span><strong id="metricReports">0</strong><small>Saved reports</small></button>
+          </div>
+          <div class="grid-2">
+            <section class="panel"><div class="panel-head"><h2>Today</h2><span id="todayLabel"></span></div><div id="todayFeed" class="empty">No activity yet. Your live records will appear here.</div></section>
+            <section class="panel"><div class="panel-head"><h2>Upcoming birthdays</h2></div><div id="birthdayFeed" class="empty">Add student and staff dates of birth to see birthday reminders.</div></section>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="owner">
+        <div class="page-head"><div><span class="eyebrow">Platform control</span><h1>ClassDesk Owner</h1><p>Create and control institution workspaces.</p></div><button class="btn primary" id="ownerCreateBtn">Create institution</button></div>
+        <div class="stats owner-stats"><article><span>Institutions</span><strong id="ownerInstitutionCount">0</strong></article><article><span>Setup requests</span><strong id="ownerRequestCount">0</strong></article></div>
+        <div class="grid-2">
+          <section class="panel"><div class="panel-head"><h2>Institution requests</h2><button class="btn mini" id="refreshOwner">Refresh</button></div><div id="ownerRequests" class="data-list"></div></section>
+          <section class="panel"><div class="panel-head"><h2>Institutions</h2></div><div id="ownerInstitutions" class="data-list"></div></section>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="academic">
+        <div class="page-head"><div><span class="eyebrow">Structure</span><h1>Academic Setup</h1><p>Academic year → terms → classes → subjects.</p></div></div>
+        <div class="grid-2">
+          <section class="panel"><div class="panel-head"><h2>Academic years</h2><button class="btn mini manager-only" id="addYearBtn">Add</button></div><div id="yearList" class="data-list"></div></section>
+          <section class="panel"><div class="panel-head"><h2>Terms</h2><button class="btn mini manager-only" id="addTermBtn">Add</button></div><div id="termList" class="data-list"></div></section>
+          <section class="panel"><div class="panel-head"><h2>Classes</h2><button class="btn mini manager-only" id="addClassBtn">Add</button></div><div id="classList" class="data-list"></div></section>
+          <section class="panel"><div class="panel-head"><h2>Subjects</h2><button class="btn mini manager-only" id="addSubjectBtn">Add</button></div><div id="subjectList" class="data-list"></div></section>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="people">
+        <div class="page-head"><div><span class="eyebrow">Institution</span><h1>People & Access</h1><p>Invite staff, combine roles and manage access.</p></div><button class="btn primary manager-only" id="inviteStaffBtn">Invite staff</button></div>
+        <div class="panel"><div id="peopleList" class="table-wrap"></div></div>
+      </section>
+
+      <section class="page" data-page-panel="students">
+        <div class="page-head"><div><span class="eyebrow">People</span><h1>Students</h1><p>Profiles, birthdays, guardians, notes and school history.</p></div><button class="btn primary manager-only" id="addStudentBtn">Add student</button></div>
+        <div class="toolbar"><input id="studentSearch" class="search" placeholder="Search students…"><select id="studentClassFilter"><option value="">All classes</option></select></div>
+        <div id="studentGrid" class="student-grid"></div>
+      </section>
+
+      <section class="page" data-page-panel="gradebook"><div class="page-head"><div><span class="eyebrow">Assessment</span><h1>Gradebook</h1><p>Live tables are ready for activities, scores, units and final rollups.</p></div></div><div class="panel coming"><h2>Backend ready</h2><p>Activities, flexible mark-out-of values, categories, scores, evidence, rubrics, grade submissions and change requests are live in the database. This UI is the next module to wire.</p></div></section>
+      <section class="page" data-page-panel="attendance"><div class="page-head"><div><span class="eyebrow">Daily records</span><h1>Attendance</h1></div></div><div class="panel coming"><h2>Backend ready</h2><p>Student and staff attendance tables are live, including late/absence details, note received, contact status, arrival and departure times.</p></div></section>
+      <section class="page" data-page-panel="resources"><div class="page-head"><div><span class="eyebrow">Teaching</span><h1>Teaching Records & Resources</h1></div></div><div class="panel coming"><h2>Backend ready</h2><p>Lesson records and protected resource uploads support lesson plans, presentations, tests, assignments, worksheets and other resources.</p></div></section>
+      <section class="page" data-page-panel="reports"><div class="page-head"><div><span class="eyebrow">Insights</span><h1>Reports & Analytics</h1></div></div><div class="panel coming"><h2>Backend ready</h2><p>Generated reports, student timelines, daily closeouts, academic result snapshots and saved chart definitions are live in the database.</p></div></section>
+      <section class="page" data-page-panel="vault"><div class="page-head"><div><span class="eyebrow">Archive</span><h1>Records Vault</h1></div></div><div class="panel"><div id="archiveList" class="data-list"></div></div></section>
+
+      <section class="page" data-page-panel="helpapp">
+        <div class="page-head"><div><span class="eyebrow">Support</span><h1>Help & Support</h1></div><button class="btn secondary" data-open="help">Open Help Centre</button></div>
+        <div class="panel"><p>Support requests can be stored directly in ClassDesk and sent to <strong>kerecew@gmail.com</strong> when the email delivery provider is connected.</p></div>
+      </section>
+    </main>
+  </div>
+</section>
+
+<!-- App dialogs -->
+<dialog id="ownerCreate"><form class="modal-card" id="ownerCreateForm"><button type="button" class="close" data-close>×</button><h2>Create institution</h2>
+  <input type="hidden" name="request_id">
+  <label>Institution name<input name="name" required></label><label>First user's name<input name="full_name"></label><label>First user's email<input name="email" type="email" required></label>
+  <fieldset><legend>Roles</legend><div class="check-grid"><label class="check"><input type="checkbox" name="roles" value="principal" checked>Principal</label><label class="check"><input type="checkbox" name="roles" value="admin" checked>Admin</label><label class="check"><input type="checkbox" name="roles" value="teacher">Teacher</label><label class="check"><input type="checkbox" name="roles" value="staff">Staff</label></div></fieldset>
+  <button class="btn primary full" type="submit">Create and invite</button>
+</form></dialog>
+
+<dialog id="inviteStaff"><form class="modal-card" id="inviteStaffForm"><button type="button" class="close" data-close>×</button><h2>Invite staff member</h2>
+  <label>Name<input name="full_name"></label><label>Email<input name="email" type="email" required></label>
+  <fieldset><legend>Roles</legend><div class="check-grid"><label class="check"><input type="checkbox" name="roles" value="principal">Principal</label><label class="check"><input type="checkbox" name="roles" value="admin">Admin</label><label class="check"><input type="checkbox" name="roles" value="teacher" checked>Teacher</label><label class="check"><input type="checkbox" name="roles" value="staff">Staff</label></div></fieldset>
+  <button class="btn primary full" type="submit">Invite</button>
+</form></dialog>
+
+<dialog id="simpleForm"><form class="modal-card" id="simpleDataForm"><button type="button" class="close" data-close>×</button><h2 id="simpleFormTitle">Add record</h2><div id="simpleFormFields"></div><button class="btn primary full" type="submit">Save</button></form></dialog>
+
+<dialog id="studentProfile"><section class="modal-card wide"><button type="button" class="close" data-close>×</button><div id="studentProfileBody"></div></section></dialog>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
